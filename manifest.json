@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "SaneFeed for LinkedIn",
+  "short_name": "SaneFeed",
+  "version": "1.0.0",
+  "description": "Filter out LinkedIn feed noise by hiding or collapsing posts containing custom muted words, phrases, or preset packs.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SaneFeed for LinkedIn",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

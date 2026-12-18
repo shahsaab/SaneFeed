@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaneFeed for LinkedIn</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">S</div>
+        <div>
+          <h1>SaneFeed</h1>
+          <span class="subtitle">for LinkedIn</span>
+        </div>
+      </div>
+
+      <label class="switch" title="Enable or pause filtering">
+        <input type="checkbox" id="enabledToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div id="statsBar" class="stats-bar">
+      <span class="stats-dot" id="statsDot"></span>
+      <span id="statsText">Checking active tab…</span>
+    </div>
+
+    <section class="section">
+      <form id="addForm" class="add-form">
+        <input
+          type="text"
+          id="keywordInput"
+          placeholder="Add word or phrase (e.g. SaaS is dead)"
+          autocomplete="off"
+          maxlength="120"
+        />
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Muted phrases <span id="keywordCount" class="count-pill">0</span></h2>
+        <button type="button" id="clearAllBtn" class="btn-link">Clear all</button>
+      </div>
+      <div id="keywordList" class="chip-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Quick presets</h2>
+      </div>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-preset="doomers">+ Doomer Hype</button>
+        <button type="button" class="preset-btn" data-preset="bait">+ Engagement Bait</button>
+        <button type="button" class="preset-btn" data-preset="cliches">+ Hustle Clichés</button>
+      </div>
+    </section>
+
+    <section class="section settings-card">
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Filtered post display</div>
+          <div class="setting-desc">Hide silently or keep a reveal bar</div>
+        </div>
+        <div class="segmented" role="group" aria-label="Display mode">
+          <button type="button" class="seg-btn active" data-mode="hide">Hide</button>
+          <button type="button" class="seg-btn" data-mode="collapse">Collapse</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Whole words only</div>
+          <div class="setting-desc">Avoid partial matches (e.g. "ai" in "email")</div>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="wholeWordToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-actions">
+        <button type="button" id="exportBtn" class="btn-ghost">Export</button>
+        <button type="button" id="importBtn" class="btn-ghost">Import</button>
+        <input type="file" id="importFile" accept=".json" hidden />
+      </div>
+      <span id="toast" class="toast" role="status" aria-live="polite"></span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
